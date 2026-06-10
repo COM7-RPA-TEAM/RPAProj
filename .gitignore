@@ -1,0 +1,21 @@
+# ความลับ / ข้อมูลเข้าระบบ — ห้าม commit
+.env
+auth_state.json
+invoice_ui_settings.json
+
+# build artifacts ของ PyInstaller
+build/
+dist/
+*.manifest
+
+# ผลลัพธ์ / ไฟล์ชั่วคราว
+Downloads/
+__pycache__/
+*.pyc
+
+# เอกสาร Invoice จริง (sensitive — มีข้อมูลลูกค้า/การเงิน) ห้าม commit
+Test Invoice/
+*.pdf
+
+# virtual env
+.venv/
