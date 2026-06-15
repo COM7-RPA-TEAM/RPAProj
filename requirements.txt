@@ -1,0 +1,12 @@
+# Dependency กลางของทุกบอทในโปรเจกต์นี้
+playwright>=1.40
+pandas
+openpyxl
+python-dotenv
+
+# สำหรับ build เป็น .exe (เฉพาะตอน build)
+pyinstaller
+
+# สำหรับสร้างคู่มือใน invoice_bot/docs/ (optional)
+reportlab
+pillow

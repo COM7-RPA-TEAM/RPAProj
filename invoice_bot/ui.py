@@ -7,8 +7,8 @@ D365 F&O — Invoice → PDF  (Desktop UI)
 - เลือกโฟลเดอร์ปลายทางสำหรับเก็บไฟล์ PDF
 - รัน/หยุด ได้ พร้อมแสดง log สดและความคืบหน้า
 
-รันจาก source:  python invoice_bot_ui.py
-build เป็น exe:  pyinstaller build_invoice_ui.spec   (ได้ dist/InvoiceBot.exe)
+รันจาก source:  python ui.py   (หรือดับเบิลคลิก run_ui.bat)
+build เป็น exe:  pyinstaller build.spec   (ได้ dist/InvoiceBot.exe)
 """
 import os
 import sys
@@ -19,13 +19,20 @@ import traceback
 import tkinter as tk
 from tkinter import ttk, scrolledtext, filedialog, messagebox
 
+# bootstrap path: ให้ import โมดูล bot (โฟลเดอร์เดียวกัน) และไลบรารีกลาง d365_automation (repo root) ได้
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(_HERE)
+for _p in (_HERE, _ROOT):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(os.path.join(_ROOT, ".env"))
 except Exception:
     pass
 
-from d365_automation import D365InvoiceBot
+from bot import D365InvoiceBot
 from d365_automation.excel_reader import ExcelReader
 
 

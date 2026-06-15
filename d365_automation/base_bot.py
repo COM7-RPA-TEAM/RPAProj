@@ -35,12 +35,23 @@ class BasePlaywrightBot:
         self.page = None
 
     def _is_logged_in(self):
-        """เดาว่าล็อกอินอยู่แล้วหรือไม่ — ถ้าไม่เห็นช่อง email ของ Microsoft = ผ่านแล้ว"""
+        """
+        เดาว่าล็อกอินอยู่แล้วหรือไม่ — ต้อง "ไม่อยู่" หน้า login ของ Microsoft
+        (เช็คทั้ง URL และช่อง email/password เพราะตอน session หมดอายุบางส่วน
+        Microsoft จะข้ามไปหน้า password เลย ซึ่งไม่มีช่อง email)
+        """
         try:
             self.page.wait_for_timeout(3000)
-            email_box = self.page.locator("input[type='email']")
-            if email_box.is_visible(timeout=4000):
+            url = (self.page.url or "").lower()
+            if any(s in url for s in ("login.microsoftonline.com", "login.live.com")):
                 return False
+            for sel in ("input[type='email']", "input[type='password']"):
+                try:
+                    loc = self.page.locator(sel).first
+                    if loc.count() > 0 and loc.is_visible():
+                        return False
+                except Exception:
+                    continue
             return True
         except Exception:
             return True

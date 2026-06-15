@@ -1,27 +1,33 @@
 # PyInstaller spec — D365 Invoice → PDF UI
-# Build:   pyinstaller build_invoice_ui.spec
+# Build (จากโฟลเดอร์ invoice_bot/):   pyinstaller build.spec
 # Result:  dist/InvoiceBot.exe
 #
 # หมายเหตุ:
 # - ใช้เบราว์เซอร์ Microsoft Edge ที่ติดตั้งในเครื่อง (channel="msedge")
 #   จึงไม่ต้อง bundle ตัว Chromium ของ Playwright (ขนาดเล็กลงมาก)
 # - collect_all('playwright') จะรวม driver ของ Playwright ที่จำเป็นเข้าไปด้วย
+# - pathex รวม repo root เพื่อให้หา package ไลบรารีกลาง d365_automation เจอ
 # -*- mode: python ; coding: utf-8 -*-
+import os
 from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 block_cipher = None
+
+# SPECPATH = โฟลเดอร์ของ spec นี้ (invoice_bot/) ; parent = repo root
+ROOT = os.path.dirname(SPECPATH)
 
 pw_datas, pw_binaries, pw_hidden = collect_all('playwright')
 
 hiddenimports = (
     pw_hidden
     + collect_submodules('openpyxl')
-    + ['pandas', 'dotenv']
+    + collect_submodules('d365_automation')
+    + ['bot', 'pandas', 'dotenv']
 )
 
 a = Analysis(
-    ['invoice_bot_ui.py'],
-    pathex=[],
+    ['ui.py'],
+    pathex=[SPECPATH, ROOT],
     binaries=pw_binaries,
     datas=pw_datas,
     hiddenimports=hiddenimports,

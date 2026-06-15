@@ -3,8 +3,8 @@ import sys
 import time
 import pandas as pd
 from playwright.sync_api import expect
-from .base_bot import BasePlaywrightBot
-from .excel_reader import ExcelReader
+from d365_automation.base_bot import BasePlaywrightBot
+from d365_automation.excel_reader import ExcelReader
 
 # ตั้งค่า encoding ของ stdout ให้เป็น UTF-8 (กัน sys.stdout=None ใน .exe windowed)
 try:

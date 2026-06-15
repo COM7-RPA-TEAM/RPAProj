@@ -1,4 +1,4 @@
-# ความลับ / ข้อมูลเข้าระบบ — ห้าม commit
+# ความลับ / ข้อมูลเข้าระบบ — ห้าม commit (match ทุกโฟลเดอร์ย่อย)
 .env
 auth_state.json
 invoice_ui_settings.json
@@ -12,10 +12,14 @@ dist/
 Downloads/
 __pycache__/
 *.pyc
+_build.log
+selftest_result.txt
 
 # เอกสาร Invoice จริง (sensitive — มีข้อมูลลูกค้า/การเงิน) ห้าม commit
 Test Invoice/
 *.pdf
+# ...ยกเว้นคู่มือผู้ใช้ (เนื้อหาปลอดภัย)
+!invoice_bot/docs/*.pdf
 
 # virtual env
 .venv/
